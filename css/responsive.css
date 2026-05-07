@@ -1,0 +1,115 @@
+/* ≤1200px — Large tablet / small laptop */
+@media (max-width: 1200px) {
+  :root {
+    --fs-hero: 46px;
+    --fs-4xl: 40px;
+  }
+
+  /* 2-col service cards (was 3) */
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ≤992px — Tablet landscape */
+@media (max-width: 992px) {
+  /* Hero: stack columns (text on top, visual below) */
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-bottom: 40px;
+    max-height: none;
+  }
+  #hero { max-height: none; }
+  .hero-left { padding: 64px 0 0; }
+  .hero-right { padding: 0 0 64px; }
+
+  /* Why MNS: stack columns */
+  .why-inner { grid-template-columns: 1fr; }
+
+  /* Stats: 2×2 grid */
+  .stats-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .stat-divider { display: none; }
+
+  /* Contact: stack columns */
+  .contact-inner { grid-template-columns: 1fr; }
+
+  /* How-it-works: stack cards */
+  .steps { grid-template-columns: 1fr; }
+  .step-connector { display: none; }
+
+  /* Industries: fewer columns */
+  .industries-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* Footer */
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ≤768px — Tablet portrait / large mobile */
+@media (max-width: 768px) {
+  :root {
+    --fs-hero: 36px;
+    --fs-4xl: 32px;
+    --section-py: 64px;
+  }
+
+  /* Show hamburger, hide desktop nav */
+  .nav-links { display: none; }
+  .hamburger { display: inline-flex; align-items: center; justify-content: center; }
+  .btn-ghost, .btn-ghost-sm { display: none; }
+
+  /* 1-col service cards */
+  .services-grid { grid-template-columns: 1fr; }
+  .services-secondary { grid-template-columns: 1fr; }
+
+  /* Footer: 2×2 grid */
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Testimonials: 1 col (swiper handles) */
+
+  /* Hero: floating cards hidden */
+  .hero-float { display: none; }
+}
+
+/* ≤480px — Mobile */
+@media (max-width: 480px) {
+  :root {
+    --fs-hero: 30px;
+    --fs-3xl: 26px;
+    --section-py: 48px;
+  }
+
+  /* Topbar: only show email, hide phone numbers */
+  .topbar-left .topbar-divider,
+  .topbar-left .topbar-item:nth-child(3),
+  .topbar-left .topbar-item:nth-child(5) { display: none; }
+
+  /* CTA Upload: icon-only in nav */
+  .nav-cta .btn-primary .cta-text { display: none; }
+  .nav-cta .btn-primary { padding: 12px 14px; }
+
+  /* Footer: 1 col */
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom-inner { flex-direction: column; align-items: flex-start; height: auto; padding: 10px 0; }
+  .footer-bottom { height: auto; }
+
+  /* Stats: 2×2 grid, smaller font */
+  .stat-number { font-size: 38px; }
+
+  /* Buttons: full width */
+  .hero-cta, .cta-buttons { width: 100%; }
+  .hero-cta > *, .cta-buttons > * { width: 100%; justify-content: center; }
+
+  /* Industries: horizontal scroll on mobile */
+  .industries-grid {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(180px, 1fr);
+    grid-template-columns: unset;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+}
+
